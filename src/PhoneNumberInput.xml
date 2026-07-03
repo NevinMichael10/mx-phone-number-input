@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="strebentechnik.phonenumberinput.PhoneNumberInput" pluginWidget="true" needsEntityContext="true" offlineCapable="true"
+        supportedPlatform="Native"
+        xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
+    <name>Phone Number Input</name>
+    <description>Highly customizable, feature-rich phone number input widget with validation and auto-formatting.</description>
+    <icon/>
+    <properties>
+        <propertyGroup caption="Data Source">
+            <property key="phoneNumber" type="attribute" required="true">
+                <caption>Phone Number</caption>
+                <description>String attribute to store the formatted E.164 phone number (e.g. +12015550123).</description>
+                <attributeTypes>
+                    <attributeType name="String"/>
+                </attributeTypes>
+            </property>
+            <property key="countryCode" type="attribute" required="false">
+                <caption>Country Dial Code</caption>
+                <description>Optional String attribute to store the selected country code (e.g. +1, +971).</description>
+                <attributeTypes>
+                    <attributeType name="String"/>
+                </attributeTypes>
+            </property>
+            <property key="isoCode" type="attribute" required="false">
+                <caption>Country ISO Code</caption>
+                <description>Optional String attribute to store the selected country ISO code (e.g. US, AE).</description>
+                <attributeTypes>
+                    <attributeType name="String"/>
+                </attributeTypes>
+            </property>
+            <property key="isValid" type="attribute" required="false">
+                <caption>Is Valid Status</caption>
+                <description>Optional Boolean attribute to store the phone number validation status.</description>
+                <attributeTypes>
+                    <attributeType name="Boolean"/>
+                </attributeTypes>
+            </property>
+        </propertyGroup>
+
+        <propertyGroup caption="Configuration">
+            <property key="defaultCountry" type="expression" required="false" defaultValue="'US'">
+                <caption>Default Country ISO</caption>
+                <description>Expression returning default ISO country code (e.g. US, AE, IN).</description>
+                <returnType type="String"/>
+            </property>
+            <property key="preferredCountries" type="expression" required="false">
+                <caption>Preferred Countries</caption>
+                <description>Expression returning comma-separated list of country ISO codes to display at the top (e.g. AE,US,GB).</description>
+                <returnType type="String"/>
+            </property>
+            <property key="excludedCountries" type="expression" required="false">
+                <caption>Excluded Countries</caption>
+                <description>Expression returning comma-separated list of country ISO codes to hide from selection.</description>
+                <returnType type="String"/>
+            </property>
+            <property key="placeholder" type="textTemplate" required="false">
+                <caption>Placeholder</caption>
+                <description>Input placeholder text.</description>
+            </property>
+            <property key="autoFormat" type="expression" required="false" defaultValue="true">
+                <caption>Auto Format</caption>
+                <description>Expression to control whether to automatically format the phone number as the user types.</description>
+                <returnType type="Boolean"/>
+            </property>
+            <property key="flagClickable" type="expression" required="false" defaultValue="true">
+                <caption>Flag Clickable</caption>
+                <description>If true, user can click the flag to choose country. If false, the flag is not clickable.</description>
+                <returnType type="Boolean"/>
+            </property>
+            <property key="showFlag" type="expression" required="false" defaultValue="true">
+                <caption>Show Flag</caption>
+                <description>Expression to control whether to show or hide the country flag emoji.</description>
+                <returnType type="Boolean"/>
+            </property>
+            <property key="showDialCode" type="expression" required="false" defaultValue="true">
+                <caption>Show Dial Code</caption>
+                <description>Expression to control whether to show or hide the dial code.</description>
+                <returnType type="Boolean"/>
+            </property>
+            <property key="numberFormat" type="enumeration" defaultValue="national">
+                <caption>Number Format</caption>
+                <description>Choose between National format or International format.</description>
+                <enumerationValues>
+                    <enumerationValue key="national">National</enumerationValue>
+                    <enumerationValue key="international">International</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="lockDialCode" type="expression" required="false" defaultValue="true">
+                <caption>Lock Dial Code</caption>
+                <description>If true, country code prefix is locked in international format. If false, country code prefix can be edited.</description>
+                <returnType type="Boolean"/>
+            </property>
+            <property key="customMask" type="expression" required="false">
+                <caption>Custom Mask</caption>
+                <description>Optional custom formatting mask (e.g. ###-###-#### or 999 999). Use # or 9 for digits.</description>
+                <returnType type="String"/>
+            </property>
+            <property key="editable" type="expression" required="false" defaultValue="true">
+                <caption>Editable</caption>
+                <description>Expression to control whether the phone number field is editable.</description>
+                <returnType type="Boolean"/>
+            </property>
+        </propertyGroup>
+
+        <propertyGroup caption="Picker Settings">
+            <property key="pickerType" type="enumeration" defaultValue="bottomSheet">
+                <caption>Picker Type</caption>
+                <description>Select between bottom sheet and modal representation.</description>
+                <enumerationValues>
+                    <enumerationValue key="bottomSheet">Bottom Sheet</enumerationValue>
+                    <enumerationValue key="modal">Popup Modal</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="searchPlaceholder" type="textTemplate" required="false">
+                <caption>Search Placeholder</caption>
+                <description>Placeholder for the country picker search bar.</description>
+            </property>
+        </propertyGroup>
+
+        <propertyGroup caption="Validation Feedback">
+            <property key="minLength" type="expression" required="false">
+                <caption>Min Length</caption>
+                <description>Expression returning minimum digits allowed (e.g. 9). Set to 0 or leave empty to disable.</description>
+                <returnType type="Integer"/>
+            </property>
+            <property key="maxLength" type="expression" required="false">
+                <caption>Max Length</caption>
+                <description>Expression returning maximum digits allowed (e.g. 15). Set to 0 or leave empty to disable.</description>
+                <returnType type="Integer"/>
+            </property>
+            <property key="showValidationIndicator" type="expression" required="false" defaultValue="true">
+                <caption>Show Validation Styles</caption>
+                <description>Expression to control whether to apply validation status check.</description>
+                <returnType type="Boolean"/>
+            </property>
+            <property key="customErrorText" type="textTemplate" required="false">
+                <caption>Custom Error Message</caption>
+                <description>Message to display under the input if the phone number is invalid.</description>
+            </property>
+        </propertyGroup>
+
+        <propertyGroup caption="Events">
+            <property key="onChange" type="action" required="false">
+                <caption>On Change Action</caption>
+                <description>Action triggered when the phone number changes.</description>
+            </property>
+            <property key="onLeave" type="action" required="false">
+                <caption>On Leave Action</caption>
+                <description>Action triggered when the phone number field loses focus.</description>
+            </property>
+            <property key="onEnterKeyPress" type="action" required="false">
+                <caption>On Enter Key Press</caption>
+                <description>Action triggered when the user presses Enter/Return on the keyboard.</description>
+            </property>
+        </propertyGroup>
+    </properties>
+</widget>
