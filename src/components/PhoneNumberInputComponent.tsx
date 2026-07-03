@@ -30,6 +30,7 @@ interface PhoneNumberInputComponentProps {
     allowSelection?: boolean;
     showFlag?: boolean;
     showDialCode?: boolean;
+    showDivider?: boolean;
     label?: string;
     errorText?: string;
     isValid?: boolean;
@@ -50,6 +51,7 @@ export function PhoneNumberInputComponent({
     allowSelection = true,
     showFlag = true,
     showDialCode = true,
+    showDivider = true,
     label,
     errorText,
     isValid,
@@ -103,6 +105,7 @@ export function PhoneNumberInputComponent({
                             style={[
                                 styles.flagButton,
                                 style.flagButton || {},
+                                !showDialCode && { paddingRight: 4 },
                                 !isFlagSelectionEnabled && (styles.flagButtonDisabled || style.flagButtonDisabled || {})
                             ]}
                             onPress={onCountryPress}
@@ -117,7 +120,7 @@ export function PhoneNumberInputComponent({
                         </TouchableOpacity>
 
                         {/* Vertical Divider */}
-                        <View style={[styles.divider, style.divider]} />
+                        {showDivider && <View style={[styles.divider, style.divider]} />}
                     </>
                 )}
 

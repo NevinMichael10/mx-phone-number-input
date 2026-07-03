@@ -26,6 +26,7 @@ export interface PhoneNumberInputProps<Style> {
     flagClickable?: DynamicValue<boolean>;
     showFlag?: DynamicValue<boolean>;
     showDialCode?: DynamicValue<boolean>;
+    showDivider?: DynamicValue<boolean>;
     numberFormat: NumberFormatEnum;
     lockDialCode?: DynamicValue<boolean>;
     customMask?: DynamicValue<string>;
@@ -64,6 +65,7 @@ export interface PhoneNumberInputPreviewProps {
     flagClickable: string;
     showFlag: string;
     showDialCode: string;
+    showDivider: string;
     numberFormat: NumberFormatEnum;
     lockDialCode: string;
     customMask: string;

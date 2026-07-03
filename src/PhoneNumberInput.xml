@@ -78,6 +78,11 @@
                 <description>Expression to control whether to show or hide the dial code.</description>
                 <returnType type="Boolean"/>
             </property>
+            <property key="showDivider" type="expression" required="false" defaultValue="true">
+                <caption>Show Divider</caption>
+                <description>Expression to control whether to show the vertical divider line between selector and input.</description>
+                <returnType type="Boolean"/>
+            </property>
             <property key="numberFormat" type="enumeration" defaultValue="national">
                 <caption>Number Format</caption>
                 <description>Choose between National format or International format.</description>

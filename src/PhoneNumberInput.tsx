@@ -214,6 +214,7 @@ export function PhoneNumberInput({
     flagClickable,
     showFlag,
     showDialCode,
+    showDivider,
     numberFormat,
     lockDialCode,
     customMask,
@@ -241,6 +242,7 @@ export function PhoneNumberInput({
     const flagClickableVal = flagClickable && flagClickable.status === "available" ? flagClickable.value : true;
     const showFlagVal = showFlag && showFlag.status === "available" ? showFlag.value : true;
     const showDialCodeVal = showDialCode && showDialCode.status === "available" ? showDialCode.value : true;
+    const showDividerVal = showDivider && showDivider.status === "available" ? showDivider.value : true;
     const showValidationIndicatorVal =
         showValidationIndicator && showValidationIndicator.status === "available"
             ? showValidationIndicator.value
@@ -409,8 +411,17 @@ export function PhoneNumberInput({
             const prefixDigits = prefix.replace(/\D/g, "");
 
             // Force the dial code prefix to always remain at the start if lockDialCodeVal is true
-            if (lockDialCodeVal && !cleanedDigits.startsWith(prefixDigits)) {
-                cleanedDigits = prefixDigits + cleanedDigits;
+            if (lockDialCodeVal) {
+                if (prefixDigits.startsWith(cleanedDigits)) {
+                    cleanedDigits = prefixDigits;
+                } else if (!cleanedDigits.startsWith(prefixDigits)) {
+                    cleanedDigits = prefixDigits + cleanedDigits;
+                }
+            }
+
+            // Hard character limit check: truncate to max digits if configured
+            if (max !== undefined && cleanedDigits.length > max) {
+                cleanedDigits = cleanedDigits.slice(0, max);
             }
 
             const inputToParse = "+" + cleanedDigits;
@@ -443,7 +454,13 @@ export function PhoneNumberInput({
             }
         } else {
             // National format (default)
-            const digitsOnly = rawInput.replace(/\D/g, "");
+            let digitsOnly = rawInput.replace(/\D/g, "");
+
+            // Hard character limit check: truncate to max digits if configured
+            if (max !== undefined && digitsOnly.length > max) {
+                digitsOnly = digitsOnly.slice(0, max);
+            }
+
             if (digitsOnly.length > 0) {
                 const parsed = parsePhoneNumberFromString(digitsOnly, country.iso as CountryCode);
                 if (parsed) {
@@ -588,6 +605,7 @@ export function PhoneNumberInput({
                 allowSelection={flagClickableVal}
                 showFlag={showFlagVal}
                 showDialCode={showDialCodeVal}
+                showDivider={showDividerVal}
                 errorText={errorTextToShow}
                 isValid={!hasError}
                 style={styles}
