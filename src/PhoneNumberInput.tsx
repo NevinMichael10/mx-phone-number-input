@@ -67,8 +67,7 @@ const defaultStyle: CustomStyle = {
     },
     label: {
         fontSize: 14,
-        fontWeight: "600",
-        color: "#4A5568",
+        color: "#3E3E3E",
         marginBottom: 6
     },
     // Row layout for input
@@ -76,18 +75,19 @@ const defaultStyle: CustomStyle = {
         flexDirection: "row",
         alignItems: "center",
         borderWidth: 1.5,
-        borderColor: "#E2E8F0",
+        borderColor: "#E6E6E6",
         borderRadius: 10,
         backgroundColor: "#FFFFFF",
         height: 52,
-        paddingHorizontal: 12
+        paddingHorizontal: 12,
+        textAlign: "left"
     },
     inputRowDisabled: {
-        backgroundColor: "#EDF2F7",
-        borderColor: "#E2E8F0"
+        backgroundColor: "#F2F2F2",
+        borderColor: "#CCCCCC"
     },
     inputRowFocused: {
-        borderColor: "#3182CE"
+        borderColor: "#B3B3B3"
     },
     inputRowValid: {
         borderColor: "#48BB78"
@@ -110,9 +110,8 @@ const defaultStyle: CustomStyle = {
         marginRight: 6
     },
     countryCodeText: {
-        fontSize: 16,
-        fontWeight: "500",
-        color: "#2D3748",
+        fontSize: 14,
+        color: "#000000",
         marginRight: 4
     },
     chevronText: {
@@ -131,9 +130,10 @@ const defaultStyle: CustomStyle = {
         flex: 1,
         height: "100%",
         fontSize: 16,
-        color: "#2D3748",
+        color: "#000000",
         paddingVertical: 0,
-        paddingLeft: 4
+        paddingLeft: 4,
+        textAlign: "left"
     },
     textInputDisabled: {
         color: "#718096"
@@ -142,7 +142,6 @@ const defaultStyle: CustomStyle = {
         fontSize: 12,
         color: "#E53E3E",
         marginTop: 6,
-        fontWeight: "500"
     },
     // Picker Overlay / Backdrop
     modalOverlay: {
@@ -173,7 +172,6 @@ const defaultStyle: CustomStyle = {
     },
     modalTitle: {
         fontSize: 18,
-        fontWeight: "700",
         color: "#333333"
     },
     closeButtonText: {

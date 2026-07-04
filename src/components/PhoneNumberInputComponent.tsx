@@ -158,7 +158,6 @@ const styles = StyleSheet.create({
     },
     label: {
         fontSize: 14,
-        fontWeight: "600",
         color: "#4A5568",
         marginBottom: 6
     },
@@ -173,8 +172,8 @@ const styles = StyleSheet.create({
         paddingHorizontal: 12
     },
     inputRowDisabled: {
-        backgroundColor: "#EDF2F7",
-        borderColor: "#E2E8F0"
+        backgroundColor: "#F2F2F2",
+        borderColor: "#CCCCCC"
     },
     inputRowFocused: {
         borderColor: "#3182CE"
@@ -199,9 +198,8 @@ const styles = StyleSheet.create({
         marginRight: 6
     },
     countryCodeText: {
-        fontSize: 16,
-        fontWeight: "500",
-        color: "#2D3748",
+        fontSize: 14,
+        color: "#000000",
         marginRight: 4
     },
     chevronText: {
@@ -219,7 +217,7 @@ const styles = StyleSheet.create({
         flex: 1,
         height: "100%",
         fontSize: 16,
-        color: "#2D3748",
+        color: "#000000",
         paddingVertical: 0,
         paddingLeft: 4,
         textAlign: "left"
@@ -231,6 +229,5 @@ const styles = StyleSheet.create({
         fontSize: 12,
         color: "#E53E3E",
         marginTop: 6,
-        fontWeight: "500"
     }
 });
