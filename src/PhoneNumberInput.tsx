@@ -403,6 +403,17 @@ export function PhoneNumberInput({
         const lockDialCodeVal = lockDialCode && lockDialCode.status === "available" ? lockDialCode.value : true;
         const customMaskVal = customMask && customMask.status === "available" ? customMask.value : undefined;
 
+        // Calculate max digits allowed by custom mask if provided
+        let maskMaxDigits: number | undefined;
+        if (customMaskVal) {
+            maskMaxDigits = 0;
+            for (const char of customMaskVal) {
+                if (char === "#" || char === "9") {
+                    maskMaxDigits++;
+                }
+            }
+        }
+
         if (numberFormat === "international") {
             const prefix = country.code; // e.g. "+1" or "+971"
             let cleanedDigits = rawInput.replace(/\D/g, "");
@@ -414,6 +425,18 @@ export function PhoneNumberInput({
                     cleanedDigits = prefixDigits;
                 } else if (!cleanedDigits.startsWith(prefixDigits)) {
                     cleanedDigits = prefixDigits + cleanedDigits;
+                }
+            }
+
+            // Truncate based on custom mask limit first
+            if (maskMaxDigits !== undefined) {
+                let nationalDigits = cleanedDigits;
+                if (cleanedDigits.startsWith(prefixDigits)) {
+                    nationalDigits = cleanedDigits.slice(prefixDigits.length);
+                }
+                if (nationalDigits.length > maskMaxDigits) {
+                    nationalDigits = nationalDigits.slice(0, maskMaxDigits);
+                    cleanedDigits = prefixDigits + nationalDigits;
                 }
             }
 
@@ -453,6 +476,13 @@ export function PhoneNumberInput({
         } else {
             // National format (default)
             let digitsOnly = rawInput.replace(/\D/g, "");
+
+            // Truncate based on custom mask limit first
+            if (maskMaxDigits !== undefined) {
+                if (digitsOnly.length > maskMaxDigits) {
+                    digitsOnly = digitsOnly.slice(0, maskMaxDigits);
+                }
+            }
 
             // Hard character limit check: truncate to max digits if configured
             if (max !== undefined && digitsOnly.length > max) {
