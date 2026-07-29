@@ -549,8 +549,8 @@ export function PhoneNumberInput({
     };
 
     const handleChangeText = (text: string): void => {
-        // Detect pasted international number starting with '+'
-        if (text.startsWith("+") && text.length > 2) {
+        // Detect pasted international number starting with '+' (only if country selection is allowed)
+        if (flagClickableVal && text.startsWith("+") && text.length > 2) {
             const parsed = parsePhoneNumberFromString(text);
             if (parsed && parsed.country) {
                 const country = availableCountries.find(c => c.iso === parsed.country);
